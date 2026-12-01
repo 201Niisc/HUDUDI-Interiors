@@ -1,4 +1,6 @@
 ---
+import { imageSize } from '../lib/imageSize.js';
+
 interface Props {
   startHidden?: boolean;
 }
@@ -38,7 +40,7 @@ const navItems = [
 <aside class="sidebar" id="sidebar" class:list={{ 'nav-hidden': startHidden }}>
   <div>
     <a href="/" id="logoLink" class="block">
-      <img src="/assets/logo/hududi-interiors-logo.png" alt="HUDUDI Interiors" class="w-full h-auto" />
+      <img src="/assets/logo/hududi-interiors-logo.png" {...await imageSize('/assets/logo/hududi-interiors-logo.png')} alt="HUDUDI Interiors" class="w-full h-auto" />
     </a>
     <div class="w-20 h-0.5 bg-orange rounded-full mt-3"></div>
   </div>

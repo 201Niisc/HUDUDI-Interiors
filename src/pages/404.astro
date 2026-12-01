@@ -1,11 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { imageSize } from '../lib/imageSize.js';
 ---
 
 <Layout title="Page Not Found" description="This page doesn't exist. Head back to HUDUDI Interiors for fit-out approvals and interior design in Dubai.">
   <section class="px-6 md:px-10 py-24 md:py-40 min-h-[70vh] flex items-center">
     <div class="max-w-3xl mx-auto text-center">
-      <img src="/assets/logo/hududi-icon.png" alt="" class="w-14 md:w-16 h-auto mx-auto mb-10" />
+      <img src="/assets/logo/hududi-icon.png" {...await imageSize('/assets/logo/hududi-icon.png')} alt="" class="w-14 md:w-16 h-auto mx-auto mb-10" />
       <p class="font-display font-semibold text-orange text-7xl md:text-9xl tracking-tight leading-none">404</p>
       <h1 class="mt-6 font-display font-semibold text-3xl md:text-5xl tracking-tight">This page doesn't exist</h1>
       <p class="mt-5 text-ink/60 text-base leading-relaxed">
