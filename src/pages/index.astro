@@ -82,6 +82,7 @@ const testimonials = [
   <Fragment slot="cover">
     <section id="landing" class="landing relative h-dvh w-full flex items-center justify-center overflow-hidden">
       <div class="landing-bg absolute inset-0"></div>
+      <div class="landing-photo absolute inset-0" aria-hidden="true"></div>
       <div class="landing-content relative z-10 flex flex-col items-center text-center px-6">
         <img src="/assets/logo/hududi-icon.png" {...sizes['/assets/logo/hududi-icon.png']} alt="" class="w-24 md:w-32 h-auto mb-8" />
         <h1 class="font-display font-semibold text-paper text-[10vw] md:text-[5.5vw] leading-[0.92] tracking-tight">
@@ -106,12 +107,6 @@ const testimonials = [
         </svg>
       </a>
     </section>
-    <div
-      id="heroImage"
-      class="hero-image-float hidden lg:block"
-      style="background-image: url('/assets/stock-photos/welcome-hero.webp'); background-size: cover; background-position: center;"
-      aria-hidden="true"
-    ></div>
   </Fragment>
 
   <!-- HOME -->
@@ -145,7 +140,6 @@ const testimonials = [
             </p>
           </div>
           <img
-            id="heroImageTarget"
             src="/assets/stock-photos/welcome-hero.webp"
             {...sizes['/assets/stock-photos/welcome-hero.webp']}
             alt="HUDUDI Interiors completed works"
@@ -557,53 +551,4 @@ const testimonials = [
       submitBtn.textContent = 'Send message';
     }
   });
-</script>
-
-<script>
-  const heroImage = document.getElementById('heroImage');
-  const heroTarget = document.getElementById('heroImageTarget');
-
-  if (heroImage && heroTarget) {
-    const mq = window.matchMedia('(min-width: 1024px)');
-    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-    let ticking = false;
-
-    // The shrink itself stays fast (done within one viewport height, same
-    // pace as the landing -> home scroll snap) so the box is already small
-    // before the hero text is on screen. The target lives further down the
-    // page now, so once shrunk it just keeps tracking the target's live
-    // position and glides into place like a normal element as you scroll on.
-    const render = () => {
-      ticking = false;
-      if (!mq.matches) return;
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const t = heroTarget.getBoundingClientRect();
-      const progress = Math.min(Math.max(window.scrollY / vh, 0), 1);
-
-      heroImage.style.top = `${lerp(0, t.top, progress)}px`;
-      heroImage.style.left = `${lerp(0, t.left, progress)}px`;
-      heroImage.style.width = `${lerp(vw, t.width, progress)}px`;
-      heroImage.style.height = `${lerp(vh, t.height, progress)}px`;
-      heroImage.style.borderRadius = `${lerp(0, 16, progress)}px`;
-    };
-
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(render);
-      }
-    };
-
-    const syncVisibility = () => {
-      heroImage.style.display = mq.matches ? 'block' : 'none';
-      render();
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    window.addEventListener('load', render);
-    mq.addEventListener('change', syncVisibility);
-    syncVisibility();
-  }
 </script>

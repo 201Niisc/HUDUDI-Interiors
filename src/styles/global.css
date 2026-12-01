@@ -71,15 +71,15 @@ body {
     transform: translateY(0);
   }
 }
-.hero-image-float {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 5;
-  pointer-events: none;
-  overflow: hidden;
+/* Full-screen photo on the landing, with a slow zoom-out */
+.landing-photo {
+  background: url('/assets/stock-photos/welcome-hero.webp') center / cover no-repeat;
+  transform-origin: 50% 45%;
+  animation: landing-zoom 9s cubic-bezier(0.2, 0.6, 0.2, 1) forwards;
+}
+@keyframes landing-zoom {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
 }
 .landing-scroll {
   animation: landing-bounce 2.2s ease-in-out infinite;
@@ -95,6 +95,9 @@ body {
     animation: none;
   }
   .landing-scroll {
+    animation: none;
+  }
+  .landing-photo {
     animation: none;
   }
 }
