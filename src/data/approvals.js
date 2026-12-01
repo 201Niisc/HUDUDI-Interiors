@@ -8,7 +8,7 @@ export const approvals = [
   { year: '2026', month: 'Oct', status: 'approved', project: 'The House of Cakes Bakery', type: 'Bakery', location: 'International City', authorities: ['DM Food Control'] },
   { year: '2026', month: 'Oct', status: 'approved', project: 'Mohamed Ali Moideen Drug Store', type: 'Drug Store Modification', location: 'International City', authorities: ['Dubai Civil Defense', 'Trakhees'] },
   { year: '2026', month: 'Oct', status: 'approved', project: 'King Afghan Kabab Pallow Restaurant', type: 'Restaurant', location: 'Al Muteena', authorities: ['DM Food Control'] },
-  { year: '2026', month: 'Oct', status: 'approved', project: 'iBake Sweets and Candies', type: 'Sweets & Candies', location: 'International City', authorities: ['DM Food Control', 'Dubai Civil Defense', 'Trakhees'] },
+  { year: '2026', month: 'Oct', status: 'approved', project: 'iBake Sweets and Candies', type: 'Sweets & Candies', location: 'International City', duration: '2 weeks', authorities: ['DM Food Control', 'Dubai Civil Defense', 'Trakhees'] },
   { year: '2026', month: 'Oct', status: 'approved', project: 'Curl and Cove Ladies Salon', type: 'Ladies Salon', location: 'Dubai Marina', authorities: ['DM Health & Safety NOC', 'Dubai Municipality', 'Dubai Civil Defense'] },
   { year: '2026', month: 'Sep', status: 'approved', project: 'The Wellbite Restaurant', type: 'Restaurant', location: 'International City', authorities: ['Dubai Holding', 'Dubai Civil Defense', 'Trakhees'] },
   { year: '2026', month: 'Sep', status: 'approved', type: 'Villa Modification', location: 'Falcon City of Wonders', authorities: ['Dubai Holding Permit', 'DDA'] },

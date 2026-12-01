@@ -4,6 +4,7 @@ import { projects } from '../data/projects.js';
 import { approvals } from '../data/approvals.js';
 import { imageSize } from '../lib/imageSize.js';
 import ApprovalTag from '../components/ApprovalTag.astro';
+import { testimonials } from '../data/testimonials.js';
 
 const services = [
   { name: 'Fit-Out & Interior Approvals', href: '/approvals/' },
@@ -66,16 +67,6 @@ const approvalTimeline = [...approvals]
   .map((a) => ({ ...a, label: a.month ? `${a.month} ${a.year}` : a.year }))
   .map((a, i, all) => ({ ...a, firstOfMonth: i === 0 || all[i - 1].label !== a.label }));
 
-const testimonials = [
-  { quote: 'Very professional team following up all the step of the process. Team always available to clarify any details and doubts. Thank you!', name: 'Samanta Capra' },
-  { quote: 'Hududi interiors.. Such an amazing guys they deliver a spectacular output which is more than my expectations.', name: 'Dhibinraj T.' },
-  { quote: 'Amazing service, they helped with all necessary approvals on time.', name: 'Sankar Vasudev' },
-  { quote: 'Excellent service from Hududi Interiors. They managed all approvals quickly and delivered a high-quality fit-out on time. Highly professional and reliable team in the UAE.', name: 'Merin Alexander' },
-  { quote: "I've known the owners for many years and use their company as subcontractor. They are very fast with any kind of government approvals and their work ethics and execution is very professional. Highly recommend their services for any fit-out or interior designs work.", name: 'A.S., Business Owner' },
-  { quote: 'Hududi Interiors did an amazing job transforming my space. Their team was professional, efficient, and paid attention to every detail. The quality of work was excellent, and they completed everything on time. Highly recommend for anyone looking for top-notch interior design in Dubai.', name: 'Nidhin Anil' },
-  { quote: 'Great work, fast approvals. Dedicated staff, professional team. On time works completion, highly recommended.', name: 'Mithu Prem' },
-  { quote: 'HUDUDI INTERIORS LLC delivers innovative, high-quality designs, enhancing functionality and aesthetics. Clients benefit from their commitment to excellence.', name: 'Geethi C' },
-];
 ---
 
 <Layout>
@@ -382,7 +373,7 @@ const testimonials = [
                 {t.quote}
               </p>
               <p class="mt-6 text-orange font-medium uppercase tracking-widest text-sm md:text-base">
-                - {t.name}
+                - {t.business ? `${t.name}, ${t.business}` : t.name}
               </p>
             </div>
           ))}

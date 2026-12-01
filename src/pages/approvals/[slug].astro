@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import { approvalPages } from '../../data/approvalPages.js';
 import { approvals } from '../../data/approvals.js';
 import ApprovalTag from '../../components/ApprovalTag.astro';
+import { testimonials } from '../../data/testimonials.js';
 
 export function getStaticPaths() {
   return approvalPages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
@@ -17,6 +18,8 @@ const recent = approvals
   .filter(page.match ?? ((a) => a.authorities.some((name) => page.authorities.includes(name))))
   .sort((a, b) => b.year - a.year || monthIndex(b) - monthIndex(a))
   .slice(0, RECENT_LIMIT);
+
+const reviews = page.reviews ? testimonials.filter(page.reviews) : [];
 
 const pageURL = new URL(`/approvals/${page.slug}/`, Astro.site).toString();
 const schema = [
@@ -205,6 +208,7 @@ const schema = [
                     {[a.project ? a.type : null, a.location].filter(Boolean).join(' · ')}
                   </p>
                 )}
+                {a.duration && <p class="text-sm text-ink/60 mt-2">Approved in <span class="text-ink font-medium">{a.duration}</span></p>}
               </div>
               <div class="flex flex-wrap gap-2 sm:w-[34%] sm:justify-end">
                 {a.authorities.map((name) => <ApprovalTag name={name} />)}
@@ -220,6 +224,27 @@ const schema = [
         </ul>
       </div>
     </section>
+  )}
+
+  {reviews.length > 0 && (
+  <!-- CLIENT REVIEWS -->
+  <section class="px-6 md:px-10 py-20 md:py-28 border-b border-line">
+    <div class="max-w-7xl mx-auto reveal">
+      <h2 class="font-display font-semibold text-2xl md:text-3xl tracking-tight mb-10">What our clients say</h2>
+      <div class="grid md:grid-cols-3 gap-4">
+        {reviews.map((t) => (
+          <figure class="rounded-2xl border border-orange p-7 flex flex-col">
+            <p class="text-orange tracking-[0.2em] text-sm mb-4" aria-label="5 stars">★★★★★</p>
+            <blockquote class="italic text-base text-ink/75 leading-relaxed">“{t.quote}”</blockquote>
+            <figcaption class="mt-auto pt-6">
+              <p class="font-display font-medium">{t.name}</p>
+              {t.business && <p class="text-xs uppercase tracking-widest text-ink/50 mt-1">{t.business}</p>}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
   )}
 
   <!-- FAQ -->

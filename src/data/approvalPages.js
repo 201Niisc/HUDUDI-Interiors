@@ -1,7 +1,7 @@
 // One page per approval at /approvals/<slug>/.
 // `authorities` lists the names (as written in approvals.js) whose jobs appear
 // under "Recent approvals" on that page; `match` (optional) replaces that filter.
-// Optional: `recentTitle`, `ctaTitle`, `documentsNote`, `completionDocuments`.
+// Optional: `recentTitle`, `ctaTitle`, `documentsNote`, `completionDocuments`, `reviews` (filter over testimonials.js).
 export const approvalPages = [
   {
     slug: 'dm-food-control-approval',
@@ -191,6 +191,7 @@ export const approvalPages = [
     match: (a) => /restaurant|cafe|cafeteria|bakery|butcher|grocery|sweets|catering|food truck|kiosk/i.test(a.type ?? ''),
     recentTitle: 'Recent restaurant & F&B approvals',
     ctaTitle: 'Opening a restaurant or cafe?',
+    reviews: (t) => t.food,
     approvalsNeededNote: 'Covers all kitchen and F&B outlets. The approvals go in this order:',
     approvalsNeeded: [
       { label: 'First', name: 'DM Food Control', href: '/approvals/dm-food-control-approval/', desc: 'Approval of the food-area layout by Dubai Municipality.' },
