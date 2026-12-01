@@ -10,9 +10,9 @@ interface Props {
 }
 
 const {
-  title = 'Fit-Out & Interior Design in Dubai',
-  description = '25 years of expertise meets innovation and excellence. Fit-out, interior design and technical solutions for homes, offices and retail spaces across Dubai.',
-  image = '/assets/logo/hududi-interiors-logo.png',
+  title = 'Fit-Out Approvals & Interior Design in Dubai',
+  description = "Dubai fit-out approvals from DM Food Control, Civil Defense, Trakhees, DDA and Dubai Holding, plus interior design and fit-out works. 15+ years' experience.",
+  image = '/assets/og-image.jpg',
 } = Astro.props;
 
 const hasCover = Astro.slots.has('cover');
@@ -25,8 +25,9 @@ const businessSchema = {
   '@type': 'HomeAndConstructionBusiness',
   name: 'HUDUDI Interiors L.L.C.',
   image: ogImageURL.toString(),
+  logo: new URL('/assets/logo/hududi-interiors-logo.png', Astro.site).toString(),
   url: Astro.site?.toString(),
-  telephone: '+971505232713',
+  telephone: '+97142998374',
   email: 'info@hududi.com',
   description,
   address: {
@@ -40,8 +41,24 @@ const businessSchema = {
     latitude: 25.164863,
     longitude: 55.3939104,
   },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    opens: '08:00',
+    closes: '18:00',
+  },
   areaServed: 'Dubai, United Arab Emirates',
-  sameAs: ['https://www.instagram.com/hududi_interiors/'],
+  knowsAbout: [
+    'Fit-Out & Interior Approvals',
+    'DM Food Control Approval',
+    'Civil Defense Approval',
+    'Trakhees Permits',
+    'Interior Design',
+    'Fit-Out Works',
+    'MEP Works',
+    'Exhibition Stands',
+  ],
+  sameAs: ['https://www.instagram.com/hududi_interiors/', 'https://www.linkedin.com/company/hududi-interiors-l-l-c/'],
 };
 ---
 
