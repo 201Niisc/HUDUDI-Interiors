@@ -1,0 +1,54 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { approvalNav } from '../../data/approvalPages.js';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Fit-out approvals in Dubai',
+  itemListElement: approvalNav.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: p.name,
+    url: new URL(p.href, Astro.site).toString(),
+  })),
+};
+---
+
+<Layout
+  title="Fit-Out Approvals in Dubai"
+  description="Every fit-out approval in Dubai in one place: DM Food Control, Dubai Municipality, Dubai Civil Defense, Trakhees, DDA, DSO and restaurant & F&B approvals, handled by HUDUDI Interiors."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <section class="px-6 md:px-10 pt-16 md:pt-24 pb-20 md:pb-28">
+    <div class="max-w-7xl mx-auto reveal">
+      <a
+        href="/#authorities"
+        class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-ink/50 hover:text-orange transition-colors mb-10 md:mb-14"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        Home
+      </a>
+      <h1 class="font-display font-semibold text-4xl md:text-6xl tracking-tight leading-[1.05] max-w-4xl">
+        Fit-Out Approvals <span class="text-ink/35">in Dubai</span>
+      </h1>
+      <p class="mt-8 text-ink/70 text-base md:text-lg leading-relaxed max-w-3xl">
+        We prepare the drawings, make the submissions and follow up with every authority until your approvals are issued.
+        Choose an approval to see who needs it, the documents and how we handle it.
+      </p>
+
+      <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {approvalNav.map((p) => (
+          <a href={p.href} class="group rounded-2xl border border-orange p-7 flex flex-col gap-4 hover:bg-ink hover:border-ink transition-colors">
+            <h2 class="font-display text-xl md:text-2xl font-semibold tracking-tight group-hover:text-paper transition-colors">{p.name}</h2>
+            <p class="text-sm text-ink/60 leading-relaxed group-hover:text-paper/65 transition-colors">{p.summary}</p>
+            <span class="mt-auto pt-2 text-xs uppercase tracking-widest text-orange">View details →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

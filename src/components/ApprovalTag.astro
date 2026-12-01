@@ -1,0 +1,18 @@
+---
+// An authority pill in the approvals lists; links to its approval page when there is one.
+import { approvalTagHref } from '../data/approvalPages.js';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const href = approvalTagHref(name);
+const base = 'rounded-full bg-ink/[0.05] px-3 py-1 text-xs text-ink/70';
+---
+
+{href ? (
+  <a href={href} class={`${base} hover:bg-orange hover:text-paper transition-colors`}>{name}</a>
+) : (
+  <span class={base}>{name}</span>
+)}

@@ -1,0 +1,256 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { approvalPages } from '../../data/approvalPages.js';
+import { approvals } from '../../data/approvals.js';
+import ApprovalTag from '../../components/ApprovalTag.astro';
+
+export function getStaticPaths() {
+  return approvalPages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props;
+
+const RECENT_LIMIT = 8;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const monthIndex = (a) => (a.month ? MONTHS.indexOf(a.month) : -1);
+const recent = approvals
+  .filter(page.match ?? ((a) => a.authorities.some((name) => page.authorities.includes(name))))
+  .sort((a, b) => b.year - a.year || monthIndex(b) - monthIndex(a))
+  .slice(0, RECENT_LIMIT);
+
+const pageURL = new URL(`/approvals/${page.slug}/`, Astro.site).toString();
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: page.name,
+    serviceType: page.name,
+    description: page.metaDescription,
+    url: pageURL,
+    areaServed: 'Dubai, United Arab Emirates',
+    provider: { '@type': 'HomeAndConstructionBusiness', name: 'HUDUDI Interiors L.L.C.', url: Astro.site?.toString() },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: page.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: Astro.site?.toString() },
+      { '@type': 'ListItem', position: 2, name: 'Authorities & Approvals', item: new URL('/#authorities', Astro.site).toString() },
+      { '@type': 'ListItem', position: 3, name: page.name, item: pageURL },
+    ],
+  },
+];
+---
+
+<Layout title={page.metaTitle} description={page.metaDescription}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <!-- INTRO -->
+  <section class="px-6 md:px-10 pt-16 md:pt-24 pb-20 md:pb-28 border-b border-line">
+    <div class="max-w-7xl mx-auto reveal">
+      <a
+        href="/#authorities"
+        class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-ink/50 hover:text-orange transition-colors mb-10 md:mb-14"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        Authorities &amp; Approvals
+      </a>
+      <p class="text-orange uppercase tracking-widest text-xs mb-4">{page.authority}</p>
+      <h1 class="font-display font-semibold text-4xl md:text-6xl tracking-tight leading-[1.05] max-w-4xl">
+        {page.name}{!page.name.startsWith('Dubai') && <span class="text-ink/35"> in Dubai</span>}
+      </h1>
+      <p class="mt-8 text-ink/70 text-base md:text-lg leading-relaxed max-w-3xl">{page.intro}</p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="https://wa.me/971505232713" target="_blank" rel="noopener" class="rounded-full bg-orange text-paper px-7 py-3 text-sm font-medium hover:bg-ink transition-colors">WhatsApp Us</a>
+        <a href="tel:+97142998374" class="rounded-full border border-line px-7 py-3 text-sm font-medium hover:border-orange hover:text-orange transition-colors">Call +971 4 299 8374</a>
+      </div>
+    </div>
+  </section>
+
+  {page.approvalsNeeded ? (
+  <!-- APPROVALS NEEDED, IN ORDER -->
+  <section class="px-6 md:px-10 py-20 md:py-28 border-b border-line">
+    <div class="max-w-7xl mx-auto reveal">
+      <h2 class="font-display font-semibold text-2xl md:text-3xl tracking-tight mb-4">Approvals you'll need</h2>
+      {page.approvalsNeededNote && <p class="text-base text-ink/60 leading-relaxed max-w-3xl mb-12">{page.approvalsNeededNote}</p>}
+      <ol class="grid md:grid-cols-3 gap-4">
+        {page.approvalsNeeded.map((step, i) => (
+          <li class="rounded-2xl border border-orange p-7 flex flex-col">
+            <p class="text-orange uppercase tracking-widest text-[10px] font-medium mb-4">{step.label}</p>
+            {step.options ? (
+              <div class="space-y-5">
+                {step.options.map((opt) => (
+                  <div>
+                    <p class="font-display text-lg font-medium mb-2">{opt.area}</p>
+                    <p class="flex flex-wrap gap-x-2 gap-y-1 text-base">
+                      {opt.approvals.map((ap, j) => (
+                        <span>
+                          {ap.href ? <a href={ap.href} class="text-ink underline decoration-orange underline-offset-4 hover:text-orange">{ap.name}</a> : ap.name}
+                          {j < opt.approvals.length - 1 && <span class="text-ink/40"> +</span>}
+                        </span>
+                      ))}
+                    </p>
+                    {opt.note && <p class="mt-1 text-sm text-ink/55">{opt.note}</p>}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <>
+                <p class="font-display text-xl font-medium">
+                  {step.href ? <a href={step.href} class="underline decoration-orange underline-offset-4 hover:text-orange">{step.name}</a> : step.name}
+                </p>
+                {step.desc && <p class="mt-3 text-sm text-ink/60 leading-relaxed">{step.desc}</p>}
+              </>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  ) : page.documents ? (
+  <!-- WHO NEEDS IT + DOCUMENTS -->
+  <section class="px-6 md:px-10 py-20 md:py-28 border-b border-line">
+    <div class="max-w-7xl mx-auto reveal grid md:grid-cols-2 gap-12 md:gap-16">
+      <div>
+        <h2 class="font-display font-semibold text-2xl md:text-3xl tracking-tight mb-8">Who needs it</h2>
+        <ul class="space-y-4">
+          {page.whoNeeds.map((item) => (
+            <li class="flex gap-3 text-base text-ink/75 leading-relaxed">
+              <span class="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-orange" aria-hidden="true"></span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-orange p-7 md:p-9">
+        <h2 class="font-display font-semibold text-2xl md:text-3xl tracking-tight mb-8">Documents you'll need</h2>
+        <ul class="space-y-4">
+          {page.documents.map((item) => (
+            <li class="flex gap-3 text-base text-ink/75 leading-relaxed">
+              <svg class="mt-1 shrink-0 text-orange" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+        {page.documentsNote && <p class="mt-8 text-sm text-ink/55 leading-relaxed">{page.documentsNote}</p>}
+        {page.completionDocuments && (
+          <div class="mt-8 pt-8 border-t border-line">
+            <h3 class="font-display text-base font-medium mb-5">Needed at completion</h3>
+            <ul class="space-y-3">
+              {page.completionDocuments.map((item) => (
+                <li class="flex gap-3 text-sm text-ink/70 leading-relaxed">
+                  <span class="mt-[0.5rem] h-1.5 w-1.5 shrink-0 rounded-full bg-orange" aria-hidden="true"></span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+  ) : null}
+
+  {page.about && (
+  <!-- ABOUT THIS APPROVAL (pages without documents/process) -->
+  <section class="px-6 md:px-10 py-20 md:py-28 border-b border-line">
+    <div class="max-w-4xl mx-auto reveal">
+      <h2 class="font-display font-semibold text-2xl md:text-3xl tracking-tight mb-8">{page.aboutTitle ?? `What is a ${page.name}?`}</h2>
+      <div class="space-y-5">
+        {page.about.map((para) => <p class="text-base md:text-lg text-ink/70 leading-relaxed">{para}</p>)}
+      </div>
+    </div>
+  </section>
+  )}
+
+  {page.steps && (
+  <!-- PROCESS -->
+  <section class="px-6 md:px-10 py-20 md:py-28 border-b border-line">
+    <div class="max-w-7xl mx-auto reveal">
+      <h2 class="font-display font-semibold text-2xl md:text-3xl tracking-tight mb-12">How we get it approved</h2>
+      <ol class:list={['grid sm:grid-cols-2 gap-8 lg:gap-6', page.steps.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-5']}>
+        {page.steps.map((s) => (
+          <li class="border-t border-orange pt-5">
+            <h3 class="font-display text-lg font-medium mb-3">{s.title}</h3>
+            <p class="text-sm text-ink/60 leading-relaxed">{s.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  )}
+
+  <!-- RECENT APPROVALS -->
+  {recent.length > 0 && (
+    <section class="px-6 md:px-10 py-20 md:py-28 border-b border-line">
+      <div class="max-w-7xl mx-auto reveal">
+        <h2 class="font-display font-semibold text-2xl md:text-3xl tracking-tight mb-10">{page.recentTitle ?? `Recent ${page.name.replace(/ Approval$/, '')} approvals`}</h2>
+        <ul class="divide-y divide-line border-y border-line">
+          {recent.map((a) => (
+            <li class="py-5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-8">
+              <p class="text-xs uppercase tracking-widest text-ink/40 sm:w-24 shrink-0">{a.month ? `${a.month} ${a.year}` : a.year}</p>
+              <div class="flex-1 min-w-0">
+                <p class="font-display text-lg font-medium leading-snug">{a.project ?? a.type}</p>
+                {(a.project || a.location) && (
+                  <p class="text-xs uppercase tracking-widest text-ink/50 mt-1">
+                    {[a.project ? a.type : null, a.location].filter(Boolean).join(' · ')}
+                  </p>
+                )}
+              </div>
+              <div class="flex flex-wrap gap-2 sm:w-[34%] sm:justify-end">
+                {a.authorities.map((name) => <ApprovalTag name={name} />)}
+              </div>
+              <p class:list={[
+                'text-xs uppercase tracking-widest font-medium sm:w-28 sm:text-right shrink-0',
+                a.status === 'approved' ? 'text-orange' : 'text-ink/45',
+              ]}>
+                {a.status === 'approved' ? 'Approved' : 'In Progress'}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- FAQ -->
+  <section class="px-6 md:px-10 py-20 md:py-28 border-b border-line">
+    <div class="max-w-4xl mx-auto reveal">
+      <h2 class="font-display font-semibold text-2xl md:text-3xl tracking-tight mb-10">Frequently asked questions</h2>
+      <div class="divide-y divide-line border-y border-line">
+        {page.faqs.map((f) => (
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-base md:text-lg font-medium">
+              {f.q}
+              <span class="text-orange text-2xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-4 text-base text-ink/65 leading-relaxed">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="px-6 md:px-10 py-20 md:py-28">
+    <div class="max-w-7xl mx-auto reveal rounded-3xl bg-ink text-paper px-8 py-14 md:px-16 md:py-20 text-center">
+      <h2 class="font-display font-semibold text-3xl md:text-5xl tracking-tight">{page.ctaTitle ?? `Need a ${page.name}?`}</h2>
+      <p class="mt-5 text-paper/65 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+        Send us your location and activity, and we'll tell you exactly what's required and how long it will take.
+      </p>
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <a href="https://wa.me/971505232713" target="_blank" rel="noopener" class="rounded-full bg-orange text-paper px-7 py-3 text-sm font-medium hover:bg-paper hover:text-ink transition-colors">WhatsApp Us</a>
+        <a href="/#contact" class="rounded-full border border-paper/25 px-7 py-3 text-sm font-medium hover:border-orange hover:text-orange transition-colors">Contact Details</a>
+      </div>
+    </div>
+  </section>
+</Layout>

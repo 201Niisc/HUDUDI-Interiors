@@ -3,9 +3,10 @@ import Layout from '../layouts/Layout.astro';
 import { projects } from '../data/projects.js';
 import { approvals } from '../data/approvals.js';
 import { imageSize } from '../lib/imageSize.js';
+import ApprovalTag from '../components/ApprovalTag.astro';
 
 const services = [
-  { name: 'Fit-Out & Interior Approvals' },
+  { name: 'Fit-Out & Interior Approvals', href: '/approvals/' },
   { name: 'Interior Designing & Decoration' },
   { name: 'Fit-Out Works' },
   { name: 'Exhibition Stands' },
@@ -16,17 +17,17 @@ const services = [
 ];
 
 const authorities = [
-  { name: 'Dubai Municipality', short: 'DM', logo: '/assets/authorities/dm.svg' },
-  { name: 'Dubai Civil Defense', short: 'DCD', logo: '/assets/authorities/dcd.png' },
-  { name: 'Dubai Development Authority', short: 'DDA', logo: '/assets/authorities/dda.jpg' },
-  { name: 'Trakhees', short: 'TRAKHEES', logo: '/assets/authorities/trakhees.avif' },
-  { name: 'Nakheel', short: 'NAKHEEL NOC', logo: '/assets/authorities/nakheel.svg' },
-  { name: 'Dubai South', short: 'DUBAI SOUTH', logo: '/assets/authorities/dubai-south.svg' },
-  { name: 'Dubai Electricity & Water Authority', short: 'DEWA', logo: '/assets/authorities/dewa.png' },
-  { name: 'Dubai Silicon Oasis', short: 'DSO', logo: '/assets/authorities/dso.png' },
-  { name: 'Concordia', short: 'CONCORDIA', logo: '/assets/authorities/concordia.png' },
-  { name: 'Jebel Ali Free Zone', short: 'JAFZA NOC', logo: '/assets/authorities/jafza.png' },
-  { name: 'Dubai Holding', short: 'DUBAI HOLDING', logo: '/assets/authorities/dubai-holding.avif' },
+  { name: 'Dubai Municipality', short: 'DM', logo: '/assets/authorities/dm.svg', href: '/approvals/dubai-municipality-approval/' },
+  { name: 'Dubai Civil Defense', short: 'DCD', logo: '/assets/authorities/dcd.png', href: '/approvals/civil-defense-approval/' },
+  { name: 'Dubai Development Authority', short: 'DDA', logo: '/assets/authorities/dda.jpg', href: '/approvals/dda-approval/' },
+  { name: 'Trakhees', short: 'TRAKHEES', logo: '/assets/authorities/trakhees.avif', href: '/approvals/trakhees-permits/' },
+  { name: 'Nakheel', short: 'NAKHEEL NOC', logo: '/assets/authorities/nakheel.svg', href: '/approvals/nakheel-noc/' },
+  { name: 'Dubai South', short: 'DUBAI SOUTH', logo: '/assets/authorities/dubai-south.svg', href: '/approvals/dubai-south-approval/' },
+  { name: 'Dubai Electricity & Water Authority', short: 'DEWA', logo: '/assets/authorities/dewa.png', href: '/approvals/dewa-approval/' },
+  { name: 'Dubai Silicon Oasis', short: 'DSO', logo: '/assets/authorities/dso.png', href: '/approvals/dso-approval/' },
+  { name: 'Concordia', short: 'CONCORDIA', logo: '/assets/authorities/concordia.png', href: '/approvals/concordia-noc/' },
+  { name: 'Jebel Ali Free Zone', short: 'JAFZA NOC', logo: '/assets/authorities/jafza.png', href: '/approvals/jafza-noc/' },
+  { name: 'Dubai Holding', short: 'DUBAI HOLDING', logo: '/assets/authorities/dubai-holding.avif', href: '/approvals/dubai-holding-approval/' },
 ];
 
 const whyChoose = [
@@ -197,11 +198,15 @@ const testimonials = [
     <div class="max-w-7xl mx-auto reveal">
       <h2 class="font-display font-semibold text-4xl md:text-6xl tracking-tight mb-16">Services</h2>
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 auto-rows-fr gap-4">
-        {services.map((s) => (
-          <div class="group h-full rounded-2xl border border-orange p-5 md:p-6 flex flex-col gap-4 hover:bg-ink hover:border-ink transition-colors">
-            <h3 class="font-display text-base md:text-lg font-medium leading-snug group-hover:text-paper transition-colors">{s.name}</h3>
-          </div>
-        ))}
+        {services.map((s) => {
+          const Card = s.href ? 'a' : 'div';
+          return (
+            <Card href={s.href} class="group h-full rounded-2xl border border-orange p-5 md:p-6 flex flex-col justify-between gap-4 hover:bg-ink hover:border-ink transition-colors">
+              <h3 class="font-display text-base md:text-lg font-medium leading-snug group-hover:text-paper transition-colors">{s.name}</h3>
+              {s.href && <span class="text-xs uppercase tracking-widest text-orange">View approvals →</span>}
+            </Card>
+          );
+        })}
       </div>
     </div>
     <!-- HOW WE WORK -->
@@ -231,7 +236,14 @@ const testimonials = [
       <h2 class="font-display font-semibold text-4xl md:text-6xl tracking-tight mb-16">Authorities &amp; Approvals</h2>
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
         {authorities.map((a) => (
-          <div class="rounded-2xl border border-line aspect-[4/3] p-5 md:p-6 flex items-center justify-center">
+          <a
+            href={a.href}
+            aria-label={a.href ? `${a.name} approval` : undefined}
+            class:list={[
+              'rounded-2xl border border-line aspect-[4/3] p-5 md:p-6 flex items-center justify-center',
+              a.href && 'hover:border-orange transition-colors',
+            ]}
+          >
             {a.logo ? (
               <img src={a.logo} {...sizes[a.logo]} alt={a.name} class="max-h-12 md:max-h-14 max-w-[85%] w-auto h-auto object-contain" />
             ) : (
@@ -239,7 +251,7 @@ const testimonials = [
                 {a.short}
               </span>
             )}
-          </div>
+          </a>
         ))}
       </div>
     </div>
@@ -273,9 +285,7 @@ const testimonials = [
                     )}
                   </div>
                   <div class="flex flex-wrap gap-2 lg:w-[34%] lg:justify-end">
-                    {a.authorities.map((name) => (
-                      <span class="rounded-full bg-ink/[0.05] px-3 py-1 text-xs text-ink/70">{name}</span>
-                    ))}
+                    {a.authorities.map((name) => <ApprovalTag name={name} />)}
                   </div>
                   <p class:list={[
                     'text-xs uppercase tracking-widest font-medium lg:w-28 lg:text-right shrink-0',
